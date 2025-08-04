@@ -1,14 +1,10 @@
 import {
   Box,
   Button,
-  Container,
-  Flex,
-  Heading,
-  Text,
   VStack,
   HStack,
-  Avatar,
-  Badge,
+  Heading,
+  Text,
   Card,
   CardBody,
   CardHeader,
@@ -19,21 +15,15 @@ import {
   StatHelpText,
   StatArrow,
   useColorModeValue,
-  Divider,
 } from '@chakra-ui/react'
-import { useDispatch, useSelector } from 'react-redux'
-import { logout } from '../store/authSlice'
+import { useSelector } from 'react-redux'
+import Layout from '../components/Layout'
 
 const DashboardPage = () => {
-  const dispatch = useDispatch()
   const { user } = useSelector((state) => state.auth)
 
   const bgColor = useColorModeValue('gray.50', 'gray.900')
   const cardBg = useColorModeValue('white', 'gray.800')
-
-  const handleLogout = () => {
-    dispatch(logout())
-  }
 
   const statsData = [
     {
@@ -67,54 +57,20 @@ const DashboardPage = () => {
   ]
 
   return (
-    <Box minH="100vh" bg={bgColor}>
-      {/* Header */}
-      <Box bg={cardBg} shadow="sm" borderBottom="1px">
-        <Container maxW="7xl" py={4}>
-          <Flex justify="space-between" align="center">
-            <Heading size="lg" color="brand.500">
-              Dashboard
-            </Heading>
-            
+    <Layout title="Dashboard">
+      <VStack spacing={8} align="stretch">
+        {/* Welcome Section */}
+        <Card bg={cardBg} shadow="md">
+          <CardBody>
             <HStack spacing={4}>
-              <VStack spacing={0} align="end">
-                <Text fontSize="sm" fontWeight="medium">
-                  {user?.name || 'Admin User'}
-                </Text>
-                <Text fontSize="xs" color="gray.500">
-                  {user?.email || 'admin@example.com'}
-                </Text>
+              <VStack align="start" spacing={1}>
+                <Heading size="md">
+                  Welcome back, {user?.name || 'Admin'}! 👋
+                </Heading>
               </VStack>
-              <Avatar size="sm" name={user?.name || 'Admin User'} />
-              <Button
-                size="sm"
-                variant="outline"
-                colorScheme="red"
-                onClick={handleLogout}
-              >
-                Logout
-              </Button>
             </HStack>
-          </Flex>
-        </Container>
-      </Box>
-
-      {/* Main Content */}
-      <Container maxW="7xl" py={8}>
-        <VStack spacing={8} align="stretch">
-          {/* Welcome Section */}
-          <Card bg={cardBg} shadow="md">
-            <CardBody>
-              <HStack spacing={4}>
-                <VStack align="start" spacing={1}>
-                  <Heading size="md">
-                    Welcome back, {user?.name || 'Admin'}! 👋
-                  </Heading>
-                
-                </VStack>
-              </HStack>
-            </CardBody>
-          </Card>
+          </CardBody>
+        </Card>
 
           {/* Stats Grid */}
           <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
@@ -170,17 +126,8 @@ const DashboardPage = () => {
             </Card>
           </SimpleGrid>
 
-          {/* Footer Info */}
-          <Card bg={cardBg} shadow="md">
-            <CardBody>
-              <Text textAlign="center" color="gray.600">
-               Made with hot coffee and code. © {new Date().getFullYear()} layang.dev
-              </Text>
-            </CardBody>
-          </Card>
         </VStack>
-      </Container>
-    </Box>
+      </Layout>
   )
 }
 
