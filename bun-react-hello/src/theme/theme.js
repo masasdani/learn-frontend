@@ -199,7 +199,7 @@ const styles = {
     },
     // Apple-style text rendering
     'h1, h2, h3, h4, h5, h6': {
-      fontWeight: '700',
+      fontWeight: '600',
       letterSpacing: '-0.025em',
       lineHeight: '1.2',
     },
